@@ -42,6 +42,17 @@ export const operation1Contributions: ContributionMaterial[] = [
     ]
   },
   {
+    "title": "플레이어 무기 조작 시스템 연동",
+    "description": "",
+    "media": [
+      {
+        "type": "video",
+        "src": "videos/operation-1/player-weapon-controls.mp4",
+        "alt": "플레이어 무기 조작 시스템 연동 시연 영상"
+      }
+    ]
+  },
+  {
     "title": "엔딩 시네마틱 재생 조건 및 로직 구현",
     "description": "",
     "media": [
