@@ -643,6 +643,9 @@ section[id] {
   margin-top: 26px;
   max-width: 100%;
 }
+.about-details {
+  align-self: center;
+}
 .about-details>div {
   padding: 25px 0;
   border-bottom: 1px solid var(--line);
