@@ -8,7 +8,7 @@ export const profile = {
   birthDate: '2001.11.30',
   aboutTitle: '다양한 경험을 통해 성장하는 게임 기획자입니다.',
   about: '기획 단계에서 생각했던 것과 실제 플레이 결과가 다를 수 있다는 점을 경험하며, 게임을 다양한 관점에서 바라보는 자세를 배우게 되었습니다. 앞으로도 새로운 시도를 통해 기획 역량을 넓히고, 팀원들과 함께 완성도 높은 게임을 만들어가는 기획자가 되고 싶습니다.',
-  interests: [], skills: ['Unreal Engine 5', 'Blueprint', 'Steamworks'], experience: '', strengths: '', lessons: '',
+  interests: [], skills: ['Unreal Engine 5', 'Unity', 'C', 'C++', 'Steamworks'], experience: '', strengths: '', lessons: '',
   email: '', github: '', resume: '', otherLinks: [] as {label: string; url: string}[],
 };
 
