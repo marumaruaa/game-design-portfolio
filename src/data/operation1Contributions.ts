@@ -83,5 +83,26 @@ export const operation1Contributions: ContributionMaterial[] = [
         "alt": "사업자등록 신청 접수 현황"
       }
     ]
+  },
+  {
+    "title": "게임 개선 및 업데이트",
+    "description": "",
+    "media": [
+      {
+        "type": "image",
+        "src": "images/operation-1/update-store.png",
+        "alt": "Steam 상점에 표시된 OPERATION 1 업데이트 소식"
+      },
+      {
+        "type": "image",
+        "src": "images/operation-1/update-notes.png",
+        "alt": "시네마틱 건너뛰기, 도움말 및 오류 수정 업데이트 안내"
+      },
+      {
+        "type": "image",
+        "src": "images/operation-1/update-download.png",
+        "alt": "Steam에서 OPERATION 1 업데이트를 다운로드하는 화면"
+      }
+    ]
   }
 ];
