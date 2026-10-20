@@ -1,0 +1,6 @@
+.git/
+.deploy-tools/
+checks/
+docs/
+node_modules/
+dist/

@@ -1,0 +1,3 @@
+import { useEffect } from 'react';
+import { site } from '../data/site';
+export function Seo({title=site.title,description=site.description}:{title?:string;description?:string}){useEffect(()=>{document.title=title;const set=(key:string,value:string,property=false)=>{let el=document.querySelector(`meta[${property?'property':'name'}="${key}"]`);if(!el){el=document.createElement('meta');el.setAttribute(property?'property':'name',key);document.head.appendChild(el)}el.setAttribute('content',value)};set('description',description);set('og:title',title,true);set('og:description',description,true);if(site.ogImage)set('og:image',site.ogImage,true);if(site.url)set('og:url',site.url,true)},[title,description]);return null;}
