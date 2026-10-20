@@ -31,6 +31,17 @@ export const operation1Contributions: ContributionMaterial[] = [
     ]
   },
   {
+    "title": "총기 부착물 시스템 및 데미지 밸런스 기획",
+    "description": "",
+    "media": [
+      {
+        "type": "video",
+        "src": "videos/operation-1/weapon-attachments-balance.mp4",
+        "alt": "총기 부착물 시스템 및 데미지 밸런스 기획 시연 영상"
+      }
+    ]
+  },
+  {
     "title": "엔딩 시네마틱 재생 조건 및 로직 구현",
     "description": "",
     "media": [
