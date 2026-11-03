@@ -6,6 +6,7 @@ export const profile = {
   school: '상명대학교 게임전공', gpa: '(3.7/4.5)', education: '2021.03 ~ 2027.02 (졸업 예정)', photo: 'images/profile-portrait.jpg', additionalPhoto: 'images/profile-project.jpg',
   highSchool: '수원고등학교', highSchoolPeriod: '2017.03 ~ 2020.02',
   birthDate: '2001.11.30',
+  certifications: ['정보처리기사', 'ADsP', 'SQLD'],
   aboutTitle: "기획부터 출시까지, 게임 개발의 전 과정을 경험한 기획자입니다.",
   about: "Unreal Engine 5를 활용한 2인 협동 FPS 게임 개발에 참여하며, 멀티플레이 기능 구현과 플레이어 조작 시스템 연동, UI 개선 등 게임의 핵심 기능을 개발한 경험이 있습니다.\n\n게임 기획 단계부터 실제 구현과 테스트까지 참여하며, 플레이어의 조작 편의성과 게임 진행 흐름을 고려한 시스템 설계에 관심을 가지고 있습니다. 특히 무기 전환, 상호작용, 엔딩 조건 등 다양한 게임 시스템을 직접 연동하고 개선했습니다.\n\nUnreal Engine 5뿐만 아니라 Unity, C, C++, Python 등을 활용하여 2D 게임, AR 게임, 텍스트 기반 게임 등 다양한 장르의 프로젝트를 경험하며 게임 개발에 대한 이해도를 넓혀 왔습니다.\n\n팀 프로젝트로 개발한 OPERATION 1의 Steamworks 등록부터 실제 출시까지의 과정을 직접 담당하였으며, 출시 이후에도 이용자 리뷰와 피드백을 확인하고 게임 개선 및 업데이트에 반영한 경험이 있습니다.\n\n현재 후속작 OPERATION 2를 개발하며 기존 프로젝트에서 발견한 문제점을 개선하고, 플레이어에게 더욱 완성도 높은 게임 경험을 제공하기 위한 기획 역량을 쌓아가고 있습니다.",
   interests: [], skills: ['Unreal Engine 5', 'Unity', 'C', 'C++', 'Steamworks'], experience: '', strengths: '', lessons: '',
