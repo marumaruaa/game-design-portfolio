@@ -5,6 +5,7 @@ export const profile = {
   description: "Unreal Engine 기반 팀 프로젝트에서 멀티플레이 기능 구현과 UI 개선 기획에 참여했습니다.\n2인 협동 FPS 'OPERATION 1'의 개발부터 Steam 출시까지 경험하며,\n이를 바탕으로 게임의 완성도와 플레이 경험을 고민하는 기획자로 성장하고자 합니다.",
   school: '상명대학교 게임전공', gpa: '(3.7/4.5)', education: '2021.03 ~ 2027.02 (졸업 예정)', photo: 'images/profile-portrait.jpg', additionalPhoto: 'images/profile-project.jpg',
   militaryService: '신속대응사단 · 병장 · 병역필',
+  militaryPeriod: '2021.10.19 ~ 2023.04.18',
   highSchool: '수원고등학교', highSchoolPeriod: '2017.03 ~ 2020.02',
   birthDate: '2001.11.30',
   aboutTitle: "기획부터 출시까지, 게임 개발의 전 과정을 경험한 기획자입니다.",
