@@ -675,6 +675,28 @@ section[id] {
   color: var(--muted);
   margin-top: 8px;
 }
+.about-contact {
+  overflow-wrap: anywhere;
+}
+.about-certifications {
+  margin: 13px 0 0;
+}
+.about-certifications>div+div {
+  margin-top: 16px;
+}
+.about-certifications dt {
+  font-size: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.about-certifications dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 .about-details .tags {
   margin-top: 12px;
 }
