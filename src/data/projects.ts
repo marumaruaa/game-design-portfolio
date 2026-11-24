@@ -56,18 +56,20 @@ export const projects: Project[] = [
     ],
     myContributions: operation1Contributions.map(item => item.title),
   },
-  {
-    slug:'operation-2',title:'OPERATION 2',subtitle:'다음 작전은 계속됩니다',
-    // 별도 썸네일이 없으면 YouTube 썸네일을 사용합니다. URL이 없으면 일반 카드입니다.
-    thumbnail:'', youtube:'https://youtu.be/Pe7fEji8NII',
-    genre:'싱글플레이 FPS',engine:'Unreal Engine 5',platform:'',status:'개발 중',year:'',period:'',team:'',role:'',
-    description:'OPERATION 1의 세계관을 이어가는 싱글플레이 기반 FPS 후속 프로젝트입니다.',
-    visible:true,steam:'',sections:[
-      {id:'overview',title:'Project Overview',subtitle:'프로젝트 개요',text:'전작의 세계관을 이어가는 싱글플레이 기반 FPS. 현재 개발 중인 프로젝트입니다.'},
-      // 빈 항목은 일반 프로젝트에서 자동으로 숨겨집니다. text를 채우면 표시됩니다.
-      ...['기획 의도','플레이 방식','개발 과정','본인이 담당한 역할','사용 기술','문제 해결 경험','프로젝트 결과','배운 점'].map((title,i)=>({id:`detail-${i}`,title,subtitle:'',text:''})),
-    ],gallery:[],teamContributions:[],myContributions:[],
-  },
+  createProject({
+    slug:'real-or-fake', title:'REAL OR FAKE',
+    year:'2026', genre:'심리 스릴러 / 액션 / 어드벤처', engine:'Unreal Engine 5',
+    status:'개발 진행 중 (In Development)', period:'2026.11 ~ 2027.02 (예정)',
+    team:'1명 · 개인 프로젝트', role:'게임 기획, 시스템 구현, 모델링, 레벨 디자인, 디버깅',
+    description:'영상의 진위를 판별하고, 그 결과에 따라 현실과 가상의 경계를 넘나드는 심리 스릴러 게임',
+    // 추후 이미지 경로와 YouTube URL을 입력하면 Coming Soon 대신 표시됩니다.
+    thumbnail:'', youtube:'', mediaComingSoon:true,
+    sections:[
+      {id:'overview',title:'Project Overview',subtitle:'프로젝트 소개',text:'인터넷 영상의 진위를 판별하는 기관의 직원이 되어 다양한 사건을 조사하고, 판별 결과에 따라 새로운 공간으로 이동하며 이야기를 풀어나가는 게임입니다.\n\nOpenAI Codex와 Unreal Engine, Blender의 MCP를 연동하여 AI 기반 개발 환경을 구축하고, 게임 기획부터 시스템 구현, 모델링, 레벨 디자인, 디버깅까지 개인적으로 진행하고 있습니다.'},
+      {id:'tools',title:'Development Environment',subtitle:'개발 환경',text:'',items:['개발 형태: 개인 프로젝트','사용 엔진: Unreal Engine 5','사용 언어: C++','사용 도구: OpenAI Codex, MCP, Blender']},
+      {id:'features',title:'Key Features',subtitle:'주요 구현 기능',text:'',items:['CCTV 영상 재생, 배속 조절 및 구간 탐색 시스템','영상 진위 판별 및 정답 처리 시스템','판별 결과에 따른 포탈 생성 및 맵 이동','오브젝트 상호작용 및 카메라 연출','AI 기반 3D 모델링 및 레벨 디자인']},
+    ],
+  }),
   // YouTube 제목을 기준으로 등록했습니다. 연도·장르·개발 상태는 확인 후 입력하세요.
   createProject({
     slug:'jam-survivor', title:'Jam Survivor', year:'', genre:'2D 서바이벌', engine:'Unity C#', status:'',

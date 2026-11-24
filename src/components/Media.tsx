@@ -29,3 +29,5 @@ export function Comparison({before,after}:{before:Media;after:Media}) {
   const [value,setValue]=useState(50);
   return <div className="comparison-wrap"><div className="comparison"><MediaView media={after}/><div className="before" style={{clipPath:`inset(0 ${100-value}% 0 0)`}}><MediaView media={before}/></div><div className="divider" style={{left:`${value}%`}}/><span className="before-label">BEFORE</span><span className="after-label">AFTER</span></div><label>개선 전후 비교 <input type="range" min="0" max="100" value={value} onChange={e=>setValue(Number(e.target.value))} aria-label="개선 전 이미지 표시 비율"/></label></div>;
 }
+
+export function ComingSoon(){return <div className="media-coming-soon" role="status">Coming Soon</div>;}

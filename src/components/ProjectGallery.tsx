@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Project } from '../data/types';
-import { asset, MediaView, Placeholder } from './Media';
+import { asset, MediaView, Placeholder, ComingSoon } from './Media';
 
 export function youtubeId(value = ''): string | null {
   try {
@@ -24,6 +24,7 @@ function Thumbnail({ project, id }: { project: Project; id: string | null }) {
   const [src, setSrc] = useState(custom ? asset(custom) : fallback);
   useEffect(() => setSrc(custom ? asset(custom) : fallback), [custom, fallback]);
   if (src) return <img src={src} alt={`${project.title} 썸네일`} loading="lazy" decoding="async" onError={() => setSrc(src !== fallback ? fallback : '')} />;
+  if (project.mediaComingSoon && !project.cover) return <ComingSoon/>;
   return project.cover && !id && !custom ? <MediaView media={project.cover} /> : <Placeholder title={project.title} compact />;
 }
 
