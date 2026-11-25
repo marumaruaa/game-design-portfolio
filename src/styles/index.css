@@ -678,6 +678,22 @@ section[id] {
 .about-contact {
   overflow-wrap: anywhere;
 }
+.about-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  max-width: 100%;
+}
+.about-contact a svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .about-certifications {
   margin: 13px 0 0;
 }
