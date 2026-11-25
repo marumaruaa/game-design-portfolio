@@ -19,10 +19,12 @@ const featuredSections: Section[] = [
 졸업작품으로 개발을 시작해 Steam 정식 출시까지 이어졌으며, 멀티플레이 기능 구현과 UI 개선 기획, 게임 테스트에 참여했습니다.
 또한 출시 이후에는 Steam 이용자 리뷰와 피드백을 바탕으로 게임의 문제점을 파악하고 개선 사항을 반영하며, 실제 이용자 관점에서 게임의 완성도를 높이는 경험을 쌓았습니다.`},
   {id:'contributions',title:'Project Roles',subtitle:'프로젝트 역할 분담',text:''},
-  {id:'launch-results',title:'Launch Results & Player Insights',subtitle:'Steam 출시 성과 및 이용자 현황',text:`OPERATION 1은 2026년 7월 7일 Steam에 정식 출시했습니다. 2026년 10월 19일 기준, 누적 다운로드 576건과 위시리스트 등록 403건을 기록했습니다. 위시리스트 전환율은 35.0%로 Steam 평균을 상회했으며, 현재 185건의 위시리스트가 유지되고 있습니다. Steamworks를 통한 게임 등록 및 출시 전 과정을 단독으로 담당했습니다. 출시 이후에는 이용자 리뷰와 피드백을 직접 확인하고, 발견된 문제점과 개선 사항을 게임 업데이트에 반영했습니다.`,
+  {id:'launch-results',title:'Launch Results & Player Insights',subtitle:'Steam 출시 성과 및 이용자 현황',text:`OPERATION 1은 2026년 7월 7일 Steam에 정식 출시되었으며, 2026년 11월 25일 기준 누적 다운로드 636건, 위시리스트 등록 418건을 기록했습니다. 위시리스트 전환율은 37.1%로 Steam 평균을 상회했으며, 러시아, 중국, 미국 등 다양한 국가에서 다운로드가 이루어졌습니다.
+
+Steamworks를 통한 게임 등록부터 정식 출시까지의 전 과정을 단독으로 담당했습니다. 출시 이후에는 국가별 다운로드 현황과 위시리스트 전환율, 이용자 리뷰를 확인하며 게임에 대한 반응을 분석했습니다. 이를 바탕으로 이용자 피드백을 게임 개선 및 업데이트에 반영하며 출시 이후의 운영 과정까지 경험했습니다.`,
     images:[
-      {type:'image',src:'images/operation-1/steam-downloads.png',alt:'Steamworks 지역별 다운로드 현황, 총 다운로드 576',caption:'지역별 다운로드 현황 · 2026.10.19 기준'},
-      {type:'image',src:'images/operation-1/steam-wishlists.png',alt:'Steamworks 위시리스트 현황, 누적 추가 403, 현재 위시리스트 185',caption:'위시리스트 현황 · 2026.10.19 기준'},
+      {type:'image',src:'images/operation-1/steam-downloads.png',alt:'Steamworks 지역별 다운로드 현황, 총 다운로드 636',caption:'지역별 다운로드 현황 · 2026.11.25 기준'},
+      {type:'image',src:'images/operation-1/steam-wishlists.png',alt:'Steamworks 위시리스트 현황, 누적 등록 418건, 구매 및 활성화 155건, 현재 위시리스트 179건, 전환율 37.1%',caption:'위시리스트 현황 · 2026.11.25 기준'},
     ],
   },
   {id:'results',title:'Results & Retrospective',subtitle:'결과와 회고',text:`OPERATION 1을 졸업작품으로 개발하여 2026년 7월 7일 Steam에 정식 출시했습니다.
