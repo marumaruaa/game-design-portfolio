@@ -57,16 +57,25 @@ export const projects: Project[] = [
   },
   createProject({
     slug:'real-or-fake', title:'REAL OR FAKE',
-    year:'2026', genre:'심리 스릴러 / 액션 / 어드벤처', engine:'Unreal Engine 5',
+    year:'2026', genre:'미스터리 / 추리 / 시뮬레이션 / 어드벤처', engine:'Unreal Engine 5',
     status:'개발 진행 중 (In Development)', period:'2026.11 ~ 2027.02 (예정)',
     team:'1명 · 개인 프로젝트', role:'게임 기획, 시스템 구현, 모델링, 레벨 디자인, 디버깅',
-    description:'영상의 진위를 판별하고, 그 결과에 따라 현실과 가상의 경계를 넘나드는 심리 스릴러 게임',
-    // 추후 이미지 경로와 YouTube URL을 입력하면 Coming Soon 대신 표시됩니다.
-    thumbnail:'', youtube:'', mediaComingSoon:true,
+    description:'과거 미제사건의 현장을 시뮬레이션으로 재현하고, 증거와 인물의 진술을 바탕으로 사건의 진실을 추적하는 미스터리 추리 어드벤처 게임',
+    screenshots:[
+      {src:'images/real-or-fake/corridor.png', alt:'복싱장과 시설관리구역 표지판이 보이는 지하 복도'},
+      {src:'images/real-or-fake/storage.png', alt:'선반과 상자가 있는 창고'},
+      {src:'images/real-or-fake/central-court.png', alt:'지하 중앙상가와 점포 안내판'},
+      {src:'images/real-or-fake/office.png', alt:'사무실 책상 위의 모니터와 사건 기록 자료'},
+    ],
     sections:[
-      {id:'overview',title:'Project Overview',subtitle:'프로젝트 소개',text:'인터넷 영상의 진위를 판별하는 기관의 직원이 되어 다양한 사건을 조사하고, 판별 결과에 따라 새로운 공간으로 이동하며 이야기를 풀어나가는 게임입니다.\n\nOpenAI Codex와 Unreal Engine, Blender의 MCP를 연동하여 AI 기반 개발 환경을 구축하고, 게임 기획부터 시스템 구현, 모델링, 레벨 디자인, 디버깅까지 개인적으로 진행하고 있습니다.'},
+      {id:'overview',title:'Project Overview',subtitle:'프로젝트 소개',text:"REAL OR FAKE는 미스터리한 미제사건을 수사하는 탐정 시뮬레이션 게임입니다.\n\n플레이어는 탐정이 되어 과거 사건의 기록을 분석하고, 시뮬레이션을 통해 사건 당시의 공간으로 진입합니다. 재현된 사건 현장을 자유롭게 탐색하며 증거를 수집하고, 등장인물의 진술과 사건의 시간대를 비교하여 숨겨진 진실과 범인을 찾아가는 것을 목표로 합니다.\n\n단순한 현장 탐색을 넘어 플레이어의 조사 순서, 발견한 증거, 인물과의 대화에 따라 수사 과정이 달라지는 게임을 개발하고 있습니다."},
       {id:'tools',title:'Development Environment',subtitle:'개발 환경',text:'',items:['개발 형태: 개인 프로젝트','사용 엔진: Unreal Engine 5','사용 언어: C++','사용 도구: OpenAI Codex, MCP, Blender']},
-      {id:'features',title:'Key Features',subtitle:'주요 구현 기능',text:'',items:['CCTV 영상 재생, 배속 조절 및 구간 탐색 시스템','영상 진위 판별 및 정답 처리 시스템','판별 결과에 따른 포탈 생성 및 맵 이동','오브젝트 상호작용 및 카메라 연출','AI 기반 3D 모델링 및 레벨 디자인']},
+      {id:'features',title:'Key Features',subtitle:'주요 구현 기능',text:'',groups:[
+        {title:'사건 현장 시뮬레이션',items:['사무실과 사건 현장을 연결하는 포탈 및 공간 이동 시스템','과거 사건을 재현한 탐색형 레벨 구성']},
+        {title:'플레이어 조작 및 시점 전환',items:['1인칭과 3인칭 실시간 시점 전환','오브젝트 상호작용 시스템','근접 공격, 연속 콤보 및 회피 시스템']},
+        {title:'레벨 디자인 및 환경 제작',items:['2014년 11월 한국 주상복합 상가 환경 구현','복싱장, 서점, 카페, 휴대전화 매장 등 다양한 탐색 공간 제작','시대적 배경을 반영한 간판, 광고, 가구 및 소품 배치','플레이어 이동 동선, 충돌 및 NavMesh 구성']},
+      ]},
+      {id:'roadmap',title:'Development Roadmap',subtitle:'향후 개발 방향',text:'',items:['NPC 대화 및 목격자 진술 시스템','발견한 증거와 시간대에 따른 대화 변화','증거 수집 및 사건 기록 시스템','사건 재구성 및 범인 추리 시스템','다양한 미제사건을 기반으로 한 에피소드 구성']},
     ],
   }),
   // YouTube 제목을 기준으로 등록했습니다. 연도·장르·개발 상태는 확인 후 입력하세요.

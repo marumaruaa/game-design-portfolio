@@ -1703,3 +1703,55 @@ dd {
   font-size: clamp(20px, 3vw, 32px);
   letter-spacing: 0.06em;
 }
+
+.screenshot-slides {
+  position: relative;
+  width: 100%;
+  min-height: 180px;
+  aspect-ratio: 16 / 9;
+  background: #10141c;
+}
+.screenshot-slides img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.screenshot-slides img.is-visible { opacity: 1; }
+.screenshot-slides button {
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+.screenshot-slides .slide-prev, .screenshot-slides .slide-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: #10141cbf;
+  font-size: 26px;
+  line-height: 1;
+}
+.slide-prev { left: 8px; }
+.slide-next { right: 8px; }
+.slide-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  border-radius: 16px;
+  background: #10141cbf;
+}
+.slide-dots button { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; background: transparent; }
+.slide-dots button::after { content: ''; width: 7px; height: 7px; border-radius: 50%; border: 1px solid currentColor; }
+.slide-dots button[aria-current="true"]::after { background: currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  .screenshot-slides img { transition: none; }
+}

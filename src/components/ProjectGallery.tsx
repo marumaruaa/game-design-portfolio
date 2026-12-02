@@ -1,3 +1,4 @@
+import { ScreenshotSlides } from './ScreenshotSlides';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Project } from '../data/types';
@@ -49,6 +50,13 @@ export function ProjectGallery({ items }: { items: Project[] }) {
         const start = /^\d+s?$/.test(time) ? Math.min(parseInt(time, 10), 86400) : 0;
         const visual = <><Thumbnail key={`${project.slug}-${project.youtube}-${project.thumbnail}`} project={project} id={id} />{project.status && <span className="status">{project.status}</span>}{id && <span className="video-play" aria-hidden="true">▶</span>}</>;
         const info = <div className="card-info"><p className="eyebrow">PROJECT / {String(index + 2).padStart(2, '0')}{project.year && ` · ${project.year}`}</p><h3>{project.title}<span>↗</span></h3><p>{project.description}</p><div className="tags">{project.genre && <span>{project.genre}</span>}{project.engine && <span>{project.engine}</span>}</div></div>;
+        if (project.screenshots?.length) return <article className="project-card" key={project.slug}>
+          <div className="card-media">
+            <ScreenshotSlides images={project.screenshots} title={project.title} />
+            {project.status && <span className="status">{project.status}</span>}
+          </div>
+          <Link to={`/projects/${project.slug}`}>{info}</Link>
+        </article>;
         return id ? <article className="project-card video-project" key={project.slug}>
           <button className="card-media video-trigger" onClick={() => setSelected({ title: project.title, id, start })} aria-label={`${project.title} 영상 재생`}>{visual}</button>
           {info}
