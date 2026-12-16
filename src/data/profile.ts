@@ -18,6 +18,6 @@ export const profile = {
     { name: '데이터분석 준전문가(ADsP)', status: '취득 완료' },
     { name: '정보처리기사', status: '필기 합격: 2026.09.09\n실기 결과 발표 예정: 2026.12.18' },
   ],
-  email: 'whwjdgns1130@gmail.com', github: '', resume: '', otherLinks: [] as {label: string; url: string}[],
+  email: 'whwjdgns1130@gmail.com', github: 'https://github.com/marumaruaa', resume: '', otherLinks: [] as {label: string; url: string}[],
 };
 
