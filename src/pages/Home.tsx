@@ -17,7 +17,7 @@ return <><Seo/><section id="home" className="hero"><div className={`hero-art${si
   </svg>
   <span>{profile.github}</span>
 </a></p>}
-</div>}<div><small>CERTIFICATIONS</small><dl className="about-certifications">{profile.certifications.map(c=><div key={c.name}><dt>{c.name}</dt><dd>{c.status}</dd></div>)}</dl></div><div><small>TOOLS & EXPERIENCE</small><div className="tags">{profile.skills.map(s=><span key={s}>{s}</span>)}</div></div>{[profile.interests.join(' · '),profile.experience,profile.strengths,profile.lessons].filter(Boolean).map((t,i)=><p key={i}>{t}</p>)}</div></section>
+</div>}<div><small>CERTIFICATIONS</small><dl className="about-certifications">{profile.certifications.map(c=><div key={c.name}><dt>{c.name}{c.proof && <a href={c.proof} target="_blank" rel="noopener noreferrer" aria-label={c.name + ' 자격증 보기 (새 창)'} title="자격증 보기"> 📄</a>}</dt><dd>{c.status}</dd></div>)}</dl></div><div><small>TOOLS & EXPERIENCE</small><div className="tags">{profile.skills.map(s=><span key={s}>{s}</span>)}</div></div>{[profile.interests.join(' · '),profile.experience,profile.strengths,profile.lessons].filter(Boolean).map((t,i)=><p key={i}>{t}</p>)}</div></section>
 </>;
 }
 
