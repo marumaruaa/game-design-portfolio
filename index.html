@@ -1,2 +1,73 @@
-<!doctype html><html lang="ko"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#0b0d12"/><meta name="description" content="조정훈의 게임 기획 포트폴리오. Unreal Engine 5.7.4 기반 Steam 출시작 OPERATION 1과 게임 개발 경험을 소개합니다."/><meta property="og:title" content="조정훈 | Game Design Portfolio"/><meta property="og:description" content="OPERATION 1 — 게임 개발의 경험을 기획의 언어로."/><meta property="og:type" content="website"/><meta property="og:image" content="./images/og-cover.svg"/><title>조정훈 | Game Design Portfolio</title><link rel="icon" href="./favicon.svg"/></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="./bot.svg"><meta name="description" content="조정훈의 게임 기획 및 개발 포트폴리오">
+<script>if(location.hash.startsWith('#/projects/'))location.replace('./detail.html'+location.hash)</script><title>조정훈 — Game Designer & Developer</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:32px}body{margin:0;background:#090909;color:#ffffff;font:16px/1.65 Arial,"Noto Sans KR",sans-serif;letter-spacing:-.035em;word-break:keep-all;--silver:#c8cdd5;--line:#292a2c;--sub:#b1b3b8}a,button{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;cursor:pointer}button{border:none;background:none;padding:0}a:hover,button:hover{color:var(--silver)}.wrap{width:min(1180px,88%);margin:auto}header,nav,.actions,.bar,.brand,.links,.toggle,footer{display:flex;align-items:center}header,.bar,footer{justify-content:space-between}header{height:92px;border-bottom:1px solid var(--line)}.brand{font:bold 21px Arial;letter-spacing:-1px;gap:9px}.brand img{width:41px;margin-left:-6px}.brand b{color:var(--silver)}nav{gap:40px;font-size:14px;color:#c7c8cf;font-weight:500}.mail{font-size:14px;border:1px solid #454547;border-radius:40px;padding:8px 18px}.hero{display:grid;grid-template-columns:minmax(0,48%) minmax(0,52%);align-items:center;min-height:clamp(545px,43vw,640px);padding:40px 0 55px}.mono,small{font:600 12px/1.5 Consolas,monospace;letter-spacing:.1em;color:var(--silver)}.mono{display:flex;align-items:center;gap:10px}.dot{background:var(--silver);width:7px;height:7px;border-radius:50%;box-shadow:0 0 12px #e6ecf452}h1,h2,h3,p{margin:0}h1{font-size:clamp(46px,5.25vw,74px);font-weight:800;line-height:1.2;letter-spacing:-.075em;margin:24px 0 23px}em{font-style:normal;color:var(--silver)}p{color:var(--sub);line-height:1.8}.intro{font-size:clamp(15px,1.22vw,18px)}.actions{gap:14px;margin-top:33px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:12px;border:1px solid #424346;font-size:15px;font-weight:600;border-radius:30px;padding:13px 24px;transition:.2s}.btn:hover{transform:translateY(-3px)}.main{background:#fff;color:#090909;border-color:transparent}.main:hover{color:#080809;background:#dfe2e6}.art{position:relative;display:block;width:100%;cursor:pointer}.art canvas{width:100%;image-rendering:pixelated;display:block}
+section:not(.hero),footer{border-top:1px solid var(--line);padding:66px 0 86px}.bar{margin-bottom:30px;align-items:end}h2{font-size:clamp(34px,3.4vw,48px);line-height:1.15;letter-spacing:-.06em}h2 em{font-size:.95em}.bar a{font-size:14px;color:#c0c3cc}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{text-align:left;min-width:0}.visual{aspect-ratio:1.54;border-radius:17px;overflow:hidden;position:relative;background:#222538;display:grid;place-items:center;isolation:isolate}.visual>img{width:100%;height:100%;object-fit:cover;position:absolute;transition:transform .5s}.card:hover .visual>img{transform:scale(1.055)}.visual:after{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid #ffffff20;pointer-events:none}.ham{background:linear-gradient(130deg,#ffe9b8,#ffb4c6)}.phone{width:31%;aspect-ratio:111/240;background:url(ham.png) 29.85% 69.76% / 1712% auto no-repeat;border-radius:11% / 5%;position:absolute;box-shadow:0 10px 25px #64254038;transform:rotate(-9deg);top:8%;left:16%}.phone+span{left:53%;top:15%;transform:rotate(9deg);background-position:50.45% 69.76%}.visual small{position:absolute;top:15px;left:15px;background:#080808da;color:#fff;padding:5px 10px;border-radius:6px;font:500 12px "Noto Sans KR";letter-spacing:0}.card h3{margin-top:18px;font-size:25px;letter-spacing:-.04em}.card h3 span{float:right;font-weight:400}.card p{font-size:14px;margin-top:3px}.split{display:grid;grid-template-columns:36% 64%}.split h2{margin-bottom:30px}.row{display:grid;grid-template-columns:196px 1fr;gap:14px;border-bottom:1px solid var(--line);padding:23px 0}.row:first-child{padding-top:4px}.row small{padding-top:5px;font-size:17px;letter-spacing:.025em;font-variant-numeric:tabular-nums}.row h3{font-size:24px;margin-bottom:5px}.row p{font-size:15px}.links{gap:20px;flex-wrap:wrap;margin-top:25px}.links a{border-bottom:1px solid #60636e}.contact a{display:block;font-size:clamp(21px,3vw,43px);font-weight:bold;letter-spacing:-.045em;margin-top:18px}.contact a:last-child{font-size:18px;color:var(--sub)}footer{color:var(--sub);font-size:14px}dialog{background:#161617;color:white;width:min(560px,91%);border:1px solid #41444e;border-radius:22px;padding:30px}dialog::backdrop{background:#000000cf;backdrop-filter:blur(7px)}dialog h2{font-size:32px;margin:16px 0}dialog button{position:absolute;right:24px;top:16px;font-size:28px}dialog p{margin:12px 0}dialog img{width:100%}
+@media(max-width:1000px){.row small{font-size:15px;letter-spacing:0}.row h3{font-size:21px}.split{grid-template-columns:33% 67%}.hero{min-height:490px}.intro br{display:none}.grid{gap:15px}.card h3{font-size:19px}nav{gap:18px}.row{grid-template-columns:165px 1fr}}
+@media(max-width:740px){header{height:70px}nav{display:none}.hero,.split,.grid{grid-template-columns:minmax(0,1fr)}.intro br{display:block}.actions{flex-wrap:wrap}.hero{padding:58px 0 32px;gap:22px}h1{font-size:clamp(41px,10vw,62px)}.art{max-width:500px;margin:auto}.intro{max-width:420px}.contact a{overflow-wrap:anywhere}.btn{font-size:14px;padding:11px 18px}.actions{margin-top:24px}.grid{gap:35px}.bar a{font-size:12px}.row{grid-template-columns:1fr;gap:6px}section:not(.hero),footer{padding:40px 0 55px}.toggle{font-size:11px}.card h3{font-size:22px}.mail{padding:6px 13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.stage{position:relative}.art{aspect-ratio:264/196}.art canvas[hidden],[hidden]{display:none!important}
+#portrait{display:block;margin:0 auto;width:36%;height:68%;object-fit:contain;border-radius:12px;background:#141415;box-shadow:0 0 0 1px #45495a,0 12px 60px #d7dce312}
+.switcher{position:absolute;bottom:0;right:6%;display:flex;align-items:center;gap:10px;color:#d5d7df;border:1px solid #37383a;border-radius:25px;padding:5px 14px;font-size:13px;background:#151516}
+.switcher span+span{color:var(--silver);font-size:18px}.art:hover .switcher{border-color:var(--silver)}
+#tools{position:absolute;bottom:0;left:6%;display:flex;gap:14px;font-size:13px;height:40px;align-items:center;color:var(--silver)}
+.contact a[href^="tel"]{font-size:clamp(20px,2.1vw,30px);margin-top:6px}
+@media(max-width:740px){.switcher{right:0;padding:3px 10px;font-size:12px}#tools{left:0;gap:10px;font-size:12px;height:36px}.row small{font-size:16px}.row h3{font-size:21px}.row small br{display:none}.stage{padding-top:10px}.art img{transform:translateY(-10px)}}
+
+a,button,.switcher{transition:color .2s,background-color .2s,border-color .2s,transform .2s}
+nav a:hover,.mail:hover,.btn:not(.main):hover,.bar a:hover,#tools button:hover{color:white}
+.mail:hover,.btn:not(.main):hover,.art:hover .switcher{background:#202021;border-color:#858689}
+.row h3 a:hover,.links a:hover{color:#e2e5ea;text-decoration:underline;text-underline-offset:5px}
+
+.row h3,.card h3{font:600 clamp(21px,1.72vw,24px)/1.45 "Noto Sans KR","Segoe UI",sans-serif;letter-spacing:-.042em}
+.card h3{font-weight:700;letter-spacing:-.025em}
+.row small{font-family:Consolas,monospace;letter-spacing:.035em;font-weight:500;color:#c8cdd5}
+.row p,.card p{font-family:"Noto Sans KR",sans-serif;font-weight:400;color:#b1b3b8;letter-spacing:-.02em;margin-top:7px}
+@media(min-width:741px) and (max-width:1000px){.split{grid-template-columns:35% 65%}.row h3{font-size:20px}.card h3{font-size:19px}}
+@media(max-width:740px){.row h3{font-size:20px}.row small{font-size:16px}}
+</style>
+<body id="top"><div class="wrap">
+<header><a class="brand" href="#top"><img src="bot.svg" alt=""><span>JUNG HUN<b>.</b></span></a><nav><a href="#projects">프로젝트</a><a href="#about">소개</a><a href="#experience">경험</a><a href="#certificates">자격증</a></nav><a class="mail" href="#contact">연락하기　↗</a></header>
+<main><section class="hero"><div><div class="mono"><i class="dot"></i> GAME DESIGNER & DEVELOPER</div>
+<h1>게임을 만드는<br>조정훈입니다<em>.</em></h1>
+<p class="intro">AI와 함께 게임을 기획하고 개발합니다.<br>협동 FPS를 Steam에 출시했고, 모바일 게임은 App Store에 출시할 예정입니다.</p>
+<div class="actions"><a href="#projects" class="btn main">프로젝트 보기　↓</a><a class="btn" href="https://github.com/marumaruaa" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7 7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0"/></svg>GitHub ↗</a></div></div>
+<div class="stage">
+<button class="art" aria-label="증명사진 보기" aria-pressed="false"><canvas width="264" height="196"></canvas><img id="portrait" src="portrait.jpg" alt="조정훈 증명사진" hidden>
+<span class="switcher"><span id="time">증명사진 보기</span> <span aria-hidden="true">↻</span></span></button>
+<div id="tools" hidden><button id="choose">사진 교체</button><button id="reset">기본 사진</button><input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden></div></div></section>
+<section id="projects"><div class="bar"><h2>Projects<em>.</em></h2><a href="https://github.com/marumaruaa?tab=repositories" target="_blank">저장소 전체 보기 ↗</a></div><div class="grid"></div></section>
+<section class="split" id="about"><h2>About me<em>.</em></h2><div>
+<div class="row"><small>01 / DESIGN</small><div><h3>플레이하는 사람을 관찰합니다.</h3><p>PlayX4에서 관람객이 협동 FPS를 처음 접하는 모습을 지켜봤습니다. 기획한 재미가 실제로 전달되는지 살피고, 이용자 피드백을 바탕으로 개선할 부분을 찾았습니다.</p></div></div>
+<div class="row"><small>02 / BUILD</small><div><h3>직접 만들어 기획을 검증합니다.</h3><p>Unreal Engine 5와 Unity로 게임을 만듭니다. 개인 프로젝트에서는 Codex를 Unreal Engine과 Blender에 연결해 레벨과 오브젝트를 게임 안에서 시험합니다.</p></div></div>
+<div class="row"><small>03 / LIVE</small><div><h3>Steam에 이어 App Store 출시를 준비합니다.</h3><p>협동 FPS ‘OPERATION 1’을 Steam에 출시하고 이용자 리뷰를 바탕으로 게임을 업데이트했습니다. 지금은 모바일 퍼즐 ‘햄찌가 한가득’을 Apple App Store에 제출하고 심사 결과를 기다리고 있습니다.</p></div></div></div></section>
+<section class="split" id="experience"><h2>Experience<em>.</em></h2><div>
+<div class="row"><small>2021.03</small><div><h3>상명대학교 게임전공 입학</h3></div></div>
+<div class="row"><small>2026.05.21–05.24</small><div><h3><a href="https://github.com/marumaruaa/marumaruaa/blob/main/assets/playx4.md" target="_blank" rel="noopener">PlayX4 게임 전시 참가 ↗</a></h3><p>OPERATION 1 시연 부스 운영 및 관람객 피드백 수집</p></div></div>
+<div class="row"><small>2026.07</small><div><h3>OPERATION 1 · Steam 정식 출시</h3><p>게임제작업 등록 및 마루 게임즈 개인사업자 운영</p></div></div>
+<div class="row"><small>2026.12</small><div><h3>햄찌가 한가득 · App Store 심사 제출</h3><p>Unity로 개발한 모바일 햄스터 합성 퍼즐</p></div></div>
+<div class="row"><small>2027.02</small><div><h3>상명대학교 게임전공 졸업 예정</h3></div></div>
+</div></section>
+<section class="split" id="certificates"><h2>Certifications<em>.</em></h2><div>
+<div class="row"><small>2026.11.20</small><div><h3><a href="https://github.com/marumaruaa/marumaruaa/blob/main/assets/adsp-public.png" target="_blank" rel="noopener">데이터분석 준전문가 (ADsP) ↗</a></h3><p>한국데이터산업진흥원</p></div></div>
+<div class="row"><small>2026.12.18</small><div><h3><a href="https://github.com/marumaruaa/marumaruaa/blob/main/assets/engineer-public.pdf" target="_blank" rel="noopener">정보처리기사 ↗</a></h3><p>한국산업인력공단</p></div></div>
+</div></section>
+<section class="contact" id="contact"><small>CONTACT</small><h2>연락하기<em>.</em></h2><a href="mailto:whwjdgns1130@gmail.com">whwjdgns1130@gmail.com <em>↗</em></a><a href="tel:01055656958">010-5565-6958</a><a href="https://github.com/marumaruaa">github.com/marumaruaa ↗</a></section></main>
+<footer>© 2026 Cho Jung Hun<a href="#top">맨 위로 ↑</a></footer></div>
+<dialog><button aria-label="닫기" onclick="this.parentNode.close()">×</button><div id="info"></div></dialog>
+<script>
+const list=[
+['OPERATION 1','Steam 출시','2인 협동 FPS · Unreal Engine 5','op.png','팀 프로젝트에서 멀티플레이와 시점 전환, 오브젝트 상호작용을 구현했습니다. PlayX4 시연과 Steam 출시를 거쳐 실제 플레이어의 피드백을 바탕으로 개선했습니다.','./detail.html#/projects/operation-1','개발 과정 보기'],
+['햄찌가 한가득','출시 예정','모바일 합성 퍼즐 · Unity','ham.png','작은 햄스터를 합쳐 더 큰 햄스터를 만나는 모바일 퍼즐입니다. 햄스터를 모으고, 다양한 배경에서 플레이하며 도감을 채워 나갈 수 있습니다.','https://github.com/marumaruaa/hamjji-hangadeuk','GitHub 보기'],
+['REAL OR FAKE','개발 중','미스터리 추리 · Unreal Engine 5','real.png','과거 미제 사건을 재현한 현장에서 증거를 수집하고 진술을 대조해 진실을 추적합니다. 기획부터 모델링, 레벨 디자인과 시스템 구현까지 혼자 진행하고 있습니다.','./detail.html#/projects/real-or-fake','개발 과정 보기']]
+const dialog=document.querySelector('dialog')
+list.forEach(([title,state,genre,file,desc,url,label],i)=>{
+ const b=document.createElement('button');b.className='card'
+ b.innerHTML='<div class="visual '+(i===1?'ham':'')+'">'+(i===1?'<span class="phone"></span><span class="phone"></span>':'<img alt="" src="'+file+'">')+'<small>'+state+'</small></div><h3>'+title+'<span>↗</span></h3><p>'+genre+'</p>'
+ b.onclick=()=>{document.querySelector('#info').innerHTML='<small>'+state+'</small><h2>'+title+'</h2><img src="'+file+'" alt="'+title+' 화면"><p>'+desc+'</p><a class="btn main" target="_blank" rel="noopener" href="'+url+'">'+label+' ↗</a>';dialog.showModal()}
+ document.querySelector('.grid').append(b)
+})
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+</script><script type="module" src="./studio.js"></script></body></html>
 
