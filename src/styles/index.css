@@ -1829,9 +1829,11 @@ dd {
   padding:4% 3%;
   gap:1.5%;
 }
-.hamster-screens>div {
-  aspect-ratio:111/240;
-  background:url(/ham.png) 0 69.76% / 1711.712% auto no-repeat;
+.hamster-screens>a {min-width:0}
+.hamster-screens img {
+  display:block;
+  width:100%;
+  height:auto;
   border-radius:10% / 5%;
   box-shadow:0 8px 24px #431a3a25;
 }
