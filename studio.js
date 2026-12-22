@@ -104,27 +104,16 @@ for(let i of [6,16])box(x+i+px,y+15+py,4,blink?1:6,mint)
 box(x-13,y-23,30,17,snow);box(x-15,y-21,34,13,snow);box(x,y-6,4,4,snow)
 ctx.font='bold 12px monospace';ctx.fillStyle=ink;ctx.fillText('</>',x-8,y-10)
 }
-const portrait=document.querySelector('#portrait'),tools=document.querySelector('#tools'),file=document.querySelector('#file')
+const portrait=document.querySelector('#portrait')
 art.onclick=()=>{
  const show=portrait.hidden
- portrait.hidden=tools.hidden=!show
+ portrait.hidden=!show
  canvas.hidden=show
  const label=show?'픽셀 모드':'증명사진 보기'
  art.setAttribute('aria-label',label)
  art.setAttribute('aria-pressed',show)
  document.querySelector('#time').textContent=label
 }
-document.querySelector('#choose').onclick=()=>file.click()
-let photoURL
-function setPhoto(url){if(photoURL)URL.revokeObjectURL(photoURL);photoURL=url;portrait.src=url||'portrait.jpg'}
-file.onchange=async()=>{
- const f=file.files[0];if(!f)return
- file.value=''
- const url=URL.createObjectURL(f),img=new Image()
- img.src=url
- try{await img.decode();setPhoto(url)}catch{URL.revokeObjectURL(url);alert('이미지를 열 수 없습니다. JPG, PNG 또는 WebP 파일을 선택해 주세요.')}
-}
-document.querySelector('#reset').onclick=()=>setPhoto(null)
 art.onpointermove=e=>{let r=art.getBoundingClientRect();px=Math.sign(e.clientX-r.left-r.width*.8);py=Math.sign(e.clientY-r.top-r.height*.5)}
 draw()
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!document.hidden&&!canvas.hidden){t+=.067;draw()}},67)

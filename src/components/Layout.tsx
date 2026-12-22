@@ -9,7 +9,7 @@ export function Layout(){
   <header className="studio-header">
     <a href="./" className="studio-logo"><img src="./bot.svg" alt=""/><span>JUNG HUN<b>.</b></span></a>
     <nav aria-label="포트폴리오">
-      <a href="./#projects">프로젝트</a><a href="./#about">소개</a>
+      <a href="./#projects">프로젝트</a><a href="./#skills">기술 경험</a>
       <a href="./#experience">경험</a><a href="./#certificates">자격증</a>
     </nav>
     <a className="studio-mail" href="./#contact">연락하기　↗</a>
