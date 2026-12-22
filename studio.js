@@ -109,7 +109,7 @@ art.onclick=()=>{
  const show=portrait.hidden
  portrait.hidden=tools.hidden=!show
  canvas.hidden=show
- const label=show?'작업실 보기':'증명사진 보기'
+ const label=show?'픽셀 모드':'증명사진 보기'
  art.setAttribute('aria-label',label)
  art.setAttribute('aria-pressed',show)
  document.querySelector('#time').textContent=label
