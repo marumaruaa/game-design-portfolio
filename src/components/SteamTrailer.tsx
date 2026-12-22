@@ -21,5 +21,5 @@ export function SteamTrailer({media,steam}:{media:Media;steam:string}) {
     }).catch(()=>{if(!cancelled)setFailed(true)});
     return ()=>{cancelled=true;player?.destroy();video.removeAttribute('src');video.load();};
   },[media.src]);
-  return <div className="steam-trailer"><video ref={ref} controls playsInline preload="metadata" poster={media.poster} aria-label={media.alt} onError={()=>setFailed(true)}/><div className="trailer-caption"><span>{failed?'영상을 불러오지 못했습니다. Steam에서 시청해 주세요.':'OPERATION 1 · CINEMATIC TRAILER'}</span><a href={steam} target="_blank" rel="noreferrer">Steam에서 보기 ↗</a></div></div>;
+  return <div className="steam-trailer"><video ref={ref} controls playsInline preload="metadata" poster={media.poster} aria-label={media.alt} onError={()=>setFailed(true)}/><div className="trailer-caption"><span>{failed?'영상을 불러오지 못했습니다. Steam에서 시청해 주세요.':'OPERATION 1 · CINEMATIC TRAILER'}</span><a href={steam} target="_blank" rel="noreferrer">Steam에서 보기</a></div></div>;
 }

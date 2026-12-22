@@ -12,7 +12,7 @@ export function Layout(){
       <a href="./#projects">프로젝트</a><a href="./#skills">기술 경험</a>
       <a href="./#experience">경험</a><a href="./#certificates">자격증</a>
     </nav>
-    <a className="studio-mail" href="./#contact">연락하기　↗</a>
+    <a className="studio-mail" href="./#contact">연락하기</a>
   </header>
   <main id="main" tabIndex={-1}><Outlet/></main>
   <footer className="studio-footer">© {new Date().getFullYear()} Cho Jung Hun
