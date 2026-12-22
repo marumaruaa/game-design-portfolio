@@ -15,7 +15,38 @@ const camp: Note[] = [
   ['기다리면 달라지는 밤하늘','입장 후 45~90초 사이에 첫 별똥별이 나타납니다. 이후에는 60~110초 간격으로 다시 찾아옵니다.',191,130,104,62,78]
 ];
 
-const asset = (name:string) => './images/hamjji/'+name+'.png';
+const galaxy: Note[] = [
+  ['은하수 놀이터의 손님','행성 사이로 UFO가 나타납니다. 중앙에 자리한 우주 친구와 아래로 퍼지는 빛이 시선을 햄찌 쪽으로 이끕니다.',104,159,92,49,105],
+  ['햄찌의 한마디','“우주 친구다!”라는 말풍선으로 햄찌가 무엇을 발견했는지 알려 줍니다.',99,261,94,29,274],
+  ['빛 속에 떠오른 햄찌','UFO 아래에서 햄찌가 공중에 떠오릅니다. 표정과 주변의 반짝임을 함께 바꿔 놀란 순간을 표현했습니다.',133,297,35,44,416]
+];
+
+const contents = [
+  ['overview','화면 설계'], ['rules','합성 규칙'], ['balance','난이도 설계'],
+  ['content','수집 요소'], ['room','상호작용'], ['events','맵별 이벤트']
+];
+
+function DesignContents() {
+  const [active, setActive] = useState('overview');
+  useEffect(() => {
+    const sections = contents.map(([id]) => document.getElementById('section-' + id)!);
+    const update = () => {
+      const current = sections.filter(section => section.getBoundingClientRect().top <= 225).pop();
+      setActive(current?.id.slice(8) ?? 'overview');
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+  return <nav className="hd-contents" aria-label="프로젝트 목차">
+    {contents.map(([id,label],i) => <button type="button" key={id}
+      aria-current={active===id?'location':undefined} aria-controls={'section-'+id}
+      onClick={()=>document.getElementById('section-'+id)?.scrollIntoView({
+        behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
+      })}><b>0{i+1}</b>{label}</button>)}
+  </nav>;
+}
+const asset = (name:string) => './images/hamjji/'+name+(name==='galaxy'?'.jpeg':'.png');
 function AnnotatedScreen({name, notes, alt}:{name:string;notes:Note[];alt:string}) {
   const [selected,select]=useState<number|null>(null);
   const [hover,highlight]=useState<number|null>(null);
@@ -147,6 +178,7 @@ function Balance(){
 
 export function HamsterDesign(){
   return <article className="section hd">
+    <DesignContents/>
     <section id="section-overview">
       <small>01 / UI · UX DESIGN</small><h2>어디에 떨어뜨릴지 한눈에 판단하도록</h2>
       <p>중앙은 햄찌가 쌓이는 공간으로 남겨 두고, 다음 수를 계획하는 정보는 위에, 합성 순서를 확인하는 정보는 아래에 배치했습니다. 번호를 선택하면 해당 위치가 강조됩니다.</p>
@@ -183,6 +215,11 @@ export function HamsterDesign(){
       <small>05 / INTERACTION DESIGN</small><h2>햄찌를 어디에 놓을까?</h2>
       <p>‘햄찌의 하루’에서는 퍼즐의 놓기 동작을 놀이로 바꿨습니다. 캠핑장에서는 햄찌를 직접 옮기거나 가만히 밤하늘을 바라봐도 작은 변화가 생깁니다.</p>
       <AnnotatedScreen name="camp" notes={camp} alt="별빛 캠핑장의 텐트와 모닥불, 햄찌들"/>
+    </section>
+    <section id="section-events">
+      <small>06 / MAP EVENTS</small><h2>맵마다 숨겨 둔 이벤트</h2>
+      <p>맵을 바꿀 때마다 새로운 장면을 발견할 수 있도록 각 맵에 고유한 이벤트를 넣었습니다. 별빛 캠핑장에서는 밤하늘에 별똥별이 지나가고, 은하수 놀이터에서는 UFO를 탄 우주 친구가 찾아옵니다.</p>
+      <AnnotatedScreen name="galaxy" notes={galaxy} alt="은하수 놀이터에서 UFO의 빛을 따라 햄찌가 떠오르고 우주 친구다! 말풍선이 나타난 모습"/>
     </section>
   </article>
 }

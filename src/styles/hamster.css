@@ -80,3 +80,22 @@
 .seed-bars i{background:#ccd2da}
 .seed-bars>div+div i{background:#ffcb62}
 .seed-bars{margin-bottom:18px}
+
+.hd-contents{display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:16px;border-block:1px solid #383b40;background:#101113}
+.hd-contents button{font-size:15px;font-weight:600;color:#adb2bb;padding:18px 2px;border-bottom:2px solid transparent}
+.hd-contents button:hover,.hd-contents button[aria-current]{border-color:#ddd;color:white;background:#202225}
+.hd>section{scroll-margin-top:90px}
+@media(max-width:900px){
+  .hd-contents{grid-template-columns:repeat(3,1fr)}
+  .hd-contents button{padding:12px 0;font-size:clamp(12px,3.4vw,15px)}
+  .hd-contents b{margin-right:4px;font-size:12px}
+}
+@media(min-height:680px){
+  .hd-contents{position:sticky;top:0;z-index:10}
+    html:has(.hd-contents){scroll-padding-top:0}
+  .hd.section>section{scroll-margin-top:64px}
+}
+@media(max-width:900px) and (min-height:680px){
+
+  .hd.section>section{scroll-margin-top:96px}
+}
