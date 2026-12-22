@@ -22,7 +22,7 @@ const descriptions = {
   platform: [
     'Windows와 Linux 환경에서 개발을 경험하고, PC와 모바일 등 다양한 플랫폼으로 개발 영역을 확장하고 있습니다.',
     'Steamworks를 통해 게임 등록부터 스토어 페이지 구성, 빌드 배포, 정식 출시 및 업데이트까지 직접 경험했습니다.',
-    '또한 Apple Developer Program에 가입하고 App Store Connect를 활용해 iOS 앱 등록과 심사 제출을 진행하며, 플랫폼별 배포 절차와 운영 환경에 대한 이해를 넓혀가고 있습니다.'
+    '또한 Apple Developer Program에 가입하고 App Store Connect를 활용해 iOS 앱 등록부터 심사 제출, 정식 출시까지 진행하며, 플랫폼별 배포 절차와 운영 환경에 대한 이해를 넓혀가고 있습니다.'
   ].join('\n\n')
 }
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')

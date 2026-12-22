@@ -37,7 +37,7 @@ export const projects: Project[] = [
     slug:'hamjji-hangadeuk', title:'햄찌가 한가득', featured:true,
     subtitle:'두 마리를 합쳐 새로운 햄찌를 만나는 모바일 퍼즐',
     year:'2026', genre:'합성 퍼즐', engine:'Unity 6', platform:'iOS', team:'1인 개발', role:'게임 기획 및 개발',
-    status:'App Store 출시 예정', github:'https://github.com/marumaruaa/hamjji-hangadeuk',
+    status:'App Store 정식 출시', appStore:'https://apps.apple.com/kr/app/%ED%96%84%EC%B0%8C%EA%B0%80-%ED%95%9C%EA%B0%80%EB%93%9D/id6848496058', github:'https://github.com/marumaruaa/hamjji-hangadeuk',
     description:'햄찌를 떨어뜨려 같은 단계끼리 합치고, 도감에 모은 햄찌와 함께 노는 모바일 게임입니다.',
     sections:[
       {id:'overview',title:'Game Design',subtitle:'손가락 하나로 조작하는 합성 퍼즐',
@@ -50,8 +50,8 @@ export const projects: Project[] = [
       {id:'room',title:'Collection',subtitle:'도감에서 만난 친구와 보내는 ‘햄찌의 하루’',
         text:'프로필에서 해금한 햄찌가 지내는 방에 들어갈 수 있습니다. 퍼즐에서는 손을 놓으면 햄찌가 떨어지지만, 방에서는 0.3초간 길게 눌러 원하는 장소에 데려다 놓을 수 있습니다. 방에서 놀아도 점수와 해금 상태는 그대로 유지됩니다.',
         items:['벚꽃 정원 · 그네에 태우거나 돗자리와 연못으로 옮기기','캠핑장 · 모닥불 곁에서 놀고 밤하늘의 별똥별 찾기','은하수 놀이터 · 행성 궤도를 돌고 로켓 타기','바닷속 · 조개에 햄찌를 올려 진주 왕관 씌우기']},
-      {id:'release',title:'App Store',subtitle:'iOS 버전 심사 제출',
-        text:'2026년 12월, iOS 1.0 버전을 App Store 심사에 제출했습니다. 스토어용 스크린샷에는 합성 플레이와 도감, 배경 선택, 캠핑장에서의 상호작용을 담았습니다.'}
+      {id:'release',title:'App Store',subtitle:'iOS 버전 정식 출시',
+        text:'2026년 12월, ‘햄찌가 한가득’ iOS 버전을 App Store에 정식 출시했습니다. 스토어용 스크린샷에는 합성 플레이와 도감, 배경 선택, 캠핑장에서의 상호작용을 담았습니다.'}
     ]
   }),
   {
