@@ -62,8 +62,16 @@ const loop=[
 ];
 function Balance(){
   const [index,set]=useState(0);
-  return <div className="hd-chart">
-    <div><h3>합성하기 쉬운 단계의 우선 추첨 확률</h3>
+  return <>
+    <div className="hd-seed">
+      <div className="hd-dots" aria-hidden="true">{Array.from({length:100},(_,i)=><i key={i}/>)}</div>
+      <div><small>01 / 네 번째부터</small><h3>해바라기씨 2% · 햄찌 98%</h3>
+        <p>첫 세 마리로 합성을 익힌 뒤부터는 점수와 관계없이 매번 2% 확률로 해바라기씨가 나옵니다. 50번마다 한 번씩 보장되지는 않습니다.</p>
+        <p>매번 독립적으로 뽑는다고 가정하면, 50번 안에 씨앗을 한 번 이상 볼 확률은 약 63.6%입니다.</p>
+      </div>
+    </div>
+    <div className="hd-chart">
+    <div><small>02 / 햄찌가 뽑혔을 때</small><h3>점수별 우선 추첨 확률</h3>
       {levels.map(([label,value],i)=><button type="button" key={label} aria-pressed={index===i} onClick={()=>set(i)}>
         {label}<span><i style={{width:value+'%'}}/></span><b>{value}%</b></button>)}
     </div>
@@ -71,6 +79,13 @@ function Balance(){
       <p>{['초반에는 위가 비어 있는 햄찌와 같은 단계를 자주 뽑아 합성을 익힐 기회를 줍니다.','우선 추첨 확률을 절반 아래로 낮춥니다. 다음 햄찌가 들어갈 공간을 남기는 판단이 중요해집니다.','다섯 번 중 한 번꼴로만 우선 추첨합니다. 지금 합칠지, 나중을 위해 쌓아 둘지 선택하게 됩니다.','우선 추첨을 끄고 1~4단계를 같은 확률로 뽑습니다. 이미 쌓인 햄찌와 같은 단계가 나올 수도 있습니다.'][index]}</p>
     </div>
   </div>
+  <div className="hd-example" aria-live="polite">
+    <h3>2단계 햄찌 한 마리만 위가 비어 있다면?</h3>
+    <p>햄찌가 나올 차례에 2단계가 뽑히는 경로는 두 가지입니다. 우선 추첨에서 바로 선택되거나, 나머지 경우에 1~4단계 중 하나로 뽑힙니다.</p>
+    <div><span>우선 추첨 <b>{levels[index][1]}%</b></span> + <span>균등 추첨 <b>{100-levels[index][1]}% × ¼</b></span> = <strong>{25+levels[index][1]*0.75}%</strong></div>
+    <p>{levels[index][0]} 구간에서 2단계가 나올 확률입니다. 실제 합성 여부는 떨어뜨린 위치와 주변 햄찌의 움직임에 따라 달라집니다.</p>
+  </div>
+  </>
 }
 
 export function HamsterDesign(){
@@ -93,10 +108,10 @@ export function HamsterDesign(){
       </div>
     </section>
     <section id="section-balance">
-      <small>03 / BALANCE DESIGN</small><h2>점수가 오를수록 줄어드는 도움</h2>
+      <small>03 / BALANCE DESIGN</small><h2>해바라기씨는 2%, 합성 도움은 점수에 따라</h2>
       <p>이미 보여 준 다음 햄찌는 바꾸지 않고, 새로 뽑을 때만 점수를 반영합니다. 아래 점수 구간을 눌러 차이를 비교해 보세요.</p>
       <Balance/>
-      <p>우선 추첨 대상은 위가 비어 있는 1~4단계입니다. 후보가 없으면 손에 든 햄찌와 같은 단계를 우선합니다. 그래프의 수치는 실제 합성 성공률과 구분됩니다.</p>
+      <p>우선 추첨 대상은 위가 비어 있는 1~4단계입니다. 후보가 없으면 손에 든 햄찌와 같은 단계를 우선합니다. </p>
     </section>
     <section id="section-content">
       <small>04 / CONTENT DESIGN</small><h2>한 판이 끝나도 남는 수집의 재미</h2>
