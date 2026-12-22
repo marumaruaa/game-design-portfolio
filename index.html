@@ -89,13 +89,19 @@ nav a:hover,.mail:hover,.btn:not(.main):hover,.bar a:hover{color:white}
 .row:has(h3 a):is(:hover,:focus-within) h3{padding-left:6px}
 .row h3 a:focus-visible::after{outline:2px solid var(--silver)}
 @media(prefers-reduced-motion:reduce){.row:has(h3 a) h3,.row:has(h3 a)::before{transition:none}}
+.hero .actions{flex-wrap:wrap}
+.hero .btn{white-space:nowrap}
+@media(max-width:1050px){.hero .actions{gap:8px}.hero .btn{padding:11px 13px;gap:7px;font-size:14px}}
+@media(max-width:830px){.hero .btn{padding:10px 9px;gap:5px;font-size:13px}}
+@media(max-width:365px){.hero .actions{gap:5px}.hero .btn{padding:10px 7px;font-size:12px}}
 </style>
 <body id="top"><div class="wrap">
 <header><a class="brand" href="#top"><img src="bot.svg" alt=""><span>JUNG HUN<b>.</b></span></a><nav><a href="#projects">프로젝트</a><a href="#skills">기술 경험</a><a href="#experience">경험</a><a href="#certificates">자격증</a></nav><a class="mail" href="#contact">연락하기</a></header>
 <main><section class="hero"><div><div class="mono"><i class="dot"></i> GAME DESIGNER & DEVELOPER</div>
 <h1>게임을 만드는<br>조정훈입니다<em>.</em></h1>
 <p class="intro">기획부터 개발, 출시와 운영까지 직접 경험했습니다.<br>사용자의 피드백을 바탕으로 더 나은 게임을 만들어 갑니다.</p>
-<div class="actions"><a href="#projects" class="btn main">프로젝트 보기</a><a class="btn" href="https://github.com/marumaruaa" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7 7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0"/></svg>GitHub</a></div></div>
+<div class="actions"><a href="#projects" class="btn main">프로젝트 보기</a><a class="btn" href="https://github.com/marumaruaa" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7 7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0"/></svg>GitHub</a>
+<a class="btn" href="https://youtube.com/channel/UCxQgPJMlW0cHiybo-2psGwg?si=4fv6aTVgYkSgumIE" target="_blank" rel="noopener noreferrer"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M12 3.7C9 3.7 4 3.8 2.5 4.4 1 5 .5 6.3.3 8.1a35 35 0 0 0 0 7.8c.2 1.8.7 3.1 2.2 3.7 1.5.6 6.5.7 9.5.7s8-.1 9.5-.7c1.5-.6 2-1.9 2.2-3.7a35 35 0 0 0 0-7.8C23.5 6.3 23 5 21.5 4.4 20 3.8 15 3.7 12 3.7ZM9.6 8.5v7l6.2-3.5Z"/></svg>YouTube</a></div></div>
 <div class="stage">
 <button class="art" aria-label="증명사진 보기" aria-pressed="false"><canvas width="264" height="196"></canvas><img id="portrait" src="portrait-engineer.png" alt="조정훈 증명사진" hidden>
 <span class="switcher"><span id="time">증명사진 보기</span> <span aria-hidden="true">↻</span></span></button>
