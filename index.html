@@ -131,7 +131,7 @@ list.forEach(([title,state,genre,file,desc,url,label],i)=>{
  const preview=i===1
   ? '<div class="ham-preview"><img src="'+file+'" alt="벚꽃 정원"><img src="images/hamjji/collection.png" alt="햄찌 도감"><img src="images/hamjji/camp.png" alt="캠핑장"></div>'
   : '<img src="'+file+'" alt="'+title+' 화면">'
- b.onclick=()=>{document.querySelector('#info').innerHTML='<small>'+state+'</small><h2>'+title+'</h2>'+preview+'<p>'+desc+'</p><a class="btn main" target="_blank" rel="noopener" href="'+url+'">'+label+'</a>';dialog.showModal()}
+ b.onclick=()=>{document.querySelector('#info').innerHTML='<small>'+state+'</small><h2>'+title+'</h2>'+preview+'<p>'+desc+'</p><a class="btn main" href="'+url+'">'+label+'</a>';dialog.showModal()}
  document.querySelector('.planning').before(b)
 })
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
