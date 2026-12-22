@@ -1755,3 +1755,69 @@ dd {
 @media (prefers-reduced-motion: reduce) {
   .screenshot-slides img { transition: none; }
 }
+
+/* Silver portfolio — project detail */
+:root {
+  font-family: Arial, "Noto Sans KR", sans-serif;
+  background:#090909;
+  color:white;
+  --accent:#c8cdd5;
+  --muted:#b1b3b8;
+  --line:#292a2c;
+  --surface:#151515;
+  scroll-padding-top:32px;
+}
+.studio-header,.studio-footer,#main .section {
+  width:min(1180px,88%);
+  margin-inline:auto;
+  padding-inline:0;
+}
+.studio-header,.studio-logo,.studio-header nav,.studio-footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.studio-header {height:92px;border-bottom:1px solid var(--line);font-size:14px}
+.studio-logo {font:bold 21px Arial;letter-spacing:-1px;gap:9px}
+.studio-logo img {width:41px;margin-left:-6px}
+.studio-logo b,.silver-dot {color:var(--accent)}
+.studio-header nav {gap:34px;color:var(--accent)}
+.studio-mail,.detail-title .button,.detail-end .button {
+  border-radius:40px;
+  padding:9px 18px;
+  border:1px solid #454547;
+  font-size:14px;
+}
+.studio-mail:hover,.detail-title .button:hover,.detail-end .button:hover {background:white;color:black}
+.studio-footer {font-size:14px;color:var(--muted);flex-direction:row}
+.detail-hero {padding-top:36px}
+.detail-title {margin:46px 0 32px;align-items:flex-end}
+.detail-title h1 {letter-spacing:-.065em;font-size:clamp(38px,6.4vw,88px);line-height:1.03}
+.detail-title p:not(.eyebrow) {font-size:clamp(18px,2vw,23px);letter-spacing:-.04em}
+.detail-cover {border-radius:18px;background:#111}
+.detail-body {padding-block:32px 0}
+.detail-body aside {top:40px}
+.detail-body aside a {font-size:16px;border-bottom:1px solid var(--line)}
+.detail-body aside a span,.eyebrow,.facts dt {
+  color:var(--accent);
+  font:500 16px/1.5 Consolas,monospace;
+  letter-spacing:0;
+}
+.detail-body aside a:hover,.studio-header nav a:hover {color:white}
+.detail-body .detail-section h2 {font:bold clamp(28px,3.4vw,48px)/1.2 Arial,"Noto Sans KR",sans-serif;letter-spacing:-.06em}
+.detail-section h2::after {content:".";color:var(--accent)}
+.detail-section .prose,.detail-section li {color:#c8cdd5;line-height:1.85;letter-spacing:-.025em}
+.contribution-grid>div {border-radius:16px}
+.detail-end {padding-block:0 64px}
+@media(max-width:760px){
+  .studio-header {height:74px}
+  .studio-header nav {display:none}
+  .studio-mail {padding:7px 12px}
+  .detail-title {flex-direction:column;align-items:flex-start;margin:30px 0 22px}
+  .detail-body {display:block}
+  .detail-body aside {display:none}
+  .detail-section {padding-bottom:36px;margin-bottom:36px}
+  .eyebrow {font-size:14px}
+  .facts {grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .facts>div:last-child {grid-column:1/-1}
+}

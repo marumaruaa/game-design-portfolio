@@ -56,7 +56,7 @@ export const projects: Project[] = [
     myContributions: operation1Contributions.map(item => item.title),
   },
   createProject({
-    slug:'real-or-fake', title:'REAL OR FAKE',
+    slug:'real-or-fake', visible:false, title:'REAL OR FAKE',
     year:'2026', genre:'미스터리 / 추리 / 시뮬레이션 / 어드벤처', engine:'Unreal Engine 5',
     status:'개발 진행 중 (In Development)', period:'2026.11 ~ 2027.02 (예정)',
     team:'1명 · 개인 프로젝트', role:'게임 기획, 시스템 구현, 모델링, 레벨 디자인, 디버깅',
