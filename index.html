@@ -50,6 +50,23 @@ nav a:hover,.mail:hover,.btn:not(.main):hover,.bar a:hover{color:white}
 .planning svg{width:24%;height:auto;filter:drop-shadow(0 5px 12px #0008)}
 .ham-preview{display:flex;justify-content:center;gap:3%;padding:4%;background:linear-gradient(125deg,#ffe9b8,#ffb4c6);border-radius:14px}
 .ham-preview img{width:29%;border-radius:8% / 4%;aspect-ratio:1125/2436}
+
+.skill-panel{min-width:0}
+.skill-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.skill-filters button{border-radius:40px;border:1px solid #393a3d;color:var(--silver);padding:8px 17px;font-size:15px;transition:background .2s,color .2s}
+.skill-filters button:hover{border-color:#aaa}
+.skill-filters button[aria-pressed=true]{background:white;color:#090909;border-color:white;font-weight:700}
+.skill-filters button:focus-visible{outline:2px solid white;outline-offset:3px}
+#skill-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#skill-list li{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;min-height:112px;border:1px solid #303136;border-radius:15px;background:#111113;font:600 15px Arial,sans-serif;letter-spacing:-.025em;transition:border-color .2s,background .2s}
+#skill-list :is(img,span){width:34px;height:34px;object-fit:contain;filter:grayscale(1) brightness(1.45);transition:filter .22s,background .22s}
+#skill-list span{mask:var(--icon) center/contain no-repeat;background:#e0e1e6;filter:none}
+#skill-list li:hover{border-color:#74767d;background:#19191c}
+#skill-list li:hover img{filter:none}
+#skill-list li:hover span{background:var(--brand)}
+@media(max-width:960px){#skill-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:740px){.skill-filters{gap:5px;margin-bottom:16px}.skill-filters button{padding:7px 10px;font-size:13px}#skill-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#skill-list li{min-height:98px;font-size:14px}}
+@media(hover:none){#skill-list img{filter:none}#skill-list span{background:var(--brand)}}
 </style>
 <body id="top"><div class="wrap">
 <header><a class="brand" href="#top"><img src="bot.svg" alt=""><span>JUNG HUN<b>.</b></span></a><nav><a href="#projects">프로젝트</a><a href="#skills">기술 경험</a><a href="#experience">경험</a><a href="#certificates">자격증</a></nav><a class="mail" href="#contact">연락하기</a></header>
@@ -81,11 +98,33 @@ nav a:hover,.mail:hover,.btn:not(.main):hover,.bar a:hover{color:white}
 <div class="archive"></div>
 </section>
 <section class="split" id="skills">
-<div id="about"><h2>Skills<em>.</em></h2><p class="skills-intro">프로젝트에서 이런 기술을 써봤습니다.</p></div>
-<div>
-<div class="row"><small>01 / ENGINE</small><div><h3>Unreal Engine 5 · Unity</h3><p>Unreal Engine 5로 ‘OPERATION 1’의 멀티플레이와 시점 전환을 구현했습니다. Unity로는 ‘햄찌가 한가득’의 합성 규칙과 점수에 따른 난이도 조절 기능을 만들었습니다.</p></div></div>
-<div class="row"><small>02 / CODE</small><div><h3>C++ · C# · C · Python</h3><p>C++과 SDL로 ‘쿠팡 마스터’를, Unity와 C#으로 ‘Jam Survivor’를 만들었습니다. Linux 환경에서는 C로 던전 탈출 RPG를, Python으로는 추리 게임 ‘LOST US’를 개발했습니다.</p></div></div>
-<div class="row"><small>03 / AI</small><div><h3>Codex · Blender</h3><p>개인 프로젝트에서 Codex를 Unreal Engine과 Blender에 연결했습니다. 레벨과 오브젝트를 수정한 뒤 게임 안에서 직접 테스트했습니다.</p></div></div>
+<div id="about"><h2>Skills<em>.</em></h2><p class="skills-intro">프로젝트에서 활용한 기술과 플랫폼입니다.</p></div>
+<div class="skill-panel">
+  <div class="skill-filters" role="group" aria-label="기술 필터">
+    <button type="button" data-filter="all" aria-pressed="true" aria-controls="skill-list">전체</button>
+    <button type="button" data-filter="core" aria-pressed="false" aria-controls="skill-list">주력 기술</button>
+    <button type="button" data-filter="dev" aria-pressed="false" aria-controls="skill-list">개발</button>
+    <button type="button" data-filter="ai" aria-pressed="false" aria-controls="skill-list">AI</button>
+    <button type="button" data-filter="platform" aria-pressed="false" aria-controls="skill-list">플랫폼</button>
+  </div>
+  <ul id="skill-list">
+    <li data-tags="core dev"><span aria-hidden="true" style="--icon:url(./skills/unrealengine.svg);--brand:white"></span>Unreal Engine 5</li>
+    <li data-tags="core dev"><span aria-hidden="true" style="--icon:url(./skills/unity.svg);--brand:white"></span>Unity</li>
+    <li data-tags="core dev"><img src="./skills/cplusplus.svg" alt="">C++</li>
+    <li data-tags="core dev"><img src="./skills/csharp.svg" alt="">C#</li>
+    <li data-tags="dev"><img src="./skills/c.svg" alt="">C</li>
+    <li data-tags="dev"><img src="./skills/python.svg" alt="">Python</li>
+    <li data-tags="dev"><img src="./skills/blender.svg" alt="">Blender</li>
+    <li data-tags="dev"><span aria-hidden="true" style="--icon:url(./skills/github.svg);--brand:white"></span>GitHub</li>
+    <li data-tags="dev"><img src="./skills/visualstudio.svg" alt="">Visual Studio</li>
+    <li data-tags="core ai"><span aria-hidden="true" style="--icon:url(./skills/codex.svg);--brand:#86baff"></span>Codex</li>
+    <li data-tags="ai"><span aria-hidden="true" style="--icon:url(./skills/chatgpt.svg);--brand:#41c9a4"></span>ChatGPT</li>
+    <li data-tags="platform"><span aria-hidden="true" style="--icon:url(./skills/steam.svg);--brand:#66c0f4"></span>Steam</li>
+    <li data-tags="platform"><span aria-hidden="true" style="--icon:url(./skills/appstore.svg);--brand:#45aeff"></span>App Store</li>
+    <li data-tags="platform"><img src="./skills/windows11.svg" alt="">Windows</li>
+    <li data-tags="platform"><span aria-hidden="true" style="--icon:url(./skills/ios.svg);--brand:white"></span>iOS</li>
+    <li data-tags="platform"><img src="./skills/linux.svg" alt="">Linux</li>
+  </ul>
 </div></section>
 <section class="split" id="experience"><h2>Experience<em>.</em></h2><div>
 <div class="row"><small>2026.05.21–05.24</small><div><h3><a href="https://github.com/marumaruaa/marumaruaa/blob/main/assets/playx4.md" target="_blank" rel="noopener">PlayX4 게임 전시 참가</a></h3><p>OPERATION 1 시연 부스 운영 및 관람객 피드백 수집</p></div></div>
@@ -135,5 +174,5 @@ list.forEach(([title,state,genre,file,desc,url,label],i)=>{
  document.querySelector('.planning').before(b)
 })
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
-</script><script type="module" src="./studio.js"></script></body></html>
+</script><script type="module" src="./studio.js"></script><script type="module" src="./skills.js"></script></body></html>
 
