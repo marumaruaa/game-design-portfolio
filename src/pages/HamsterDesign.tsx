@@ -60,18 +60,75 @@ const loop=[
   ['maps','배경 고르기','벚꽃 정원부터 캠핑장까지, 해금한 배경 중 햄찌와 함께 지낼 장소를 고릅니다.'],
   ['photo','기록 남기기','함께 찍은 기념사진을 저장하고, 다음에는 아직 만나지 못한 햄찌를 모으러 돌아갑니다.']
 ];
+const seedRate = 0.02;
+const trials = 10000;
+const cumulative = (n: number) => 100 * (1 - (1 - seedRate) ** n);
+const curve = Array.from({ length: 201 }, (_, n) =>
+  (n ? 'L' : 'M') + n + ' ' + (100 - cumulative(n))
+).join(' ');
+
+function SeedCurve() {
+  const [count, setCount] = useState(50);
+  const chance = cumulative(count).toFixed(2);
+  return <section className="seed-panel">
+    <small>02 / 누적 확률</small>
+    <h3>해바라기씨가 나올 확률이 2%라면, 50번 안에 꼭 만날까?</h3>
+    <p>첫 세 마리는 고정입니다. 네 번째부터 매번 독립적으로 2% 확률로 씨앗을 뽑는다고 가정하면, 50번을 뽑아도 약 36%는 씨앗을 한 번도 만나지 못합니다.</p>
+    <div className="seed-readout">{count}회 안에 한 번 이상 <strong>{chance}%</strong></div>
+    <div className="seed-plot">
+      {[0,25,50,75,100].map(y=><span key={y} style={{bottom:y+'%'}}>{y}%</span>)}
+      {[0,50,100,150,200].map(n=><i key={n} style={{left:n/2+'%'}}>{n}회</i>)}
+      <svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="seed-fill" x2="0" y2="1">
+          <stop stopColor="#ffcb62" stopOpacity=".24"/><stop offset="1" stopColor="#ffcb62" stopOpacity="0"/>
+        </linearGradient></defs>
+        <path d={curve+' L200 100 Z'} fill="url(#seed-fill)"/>
+        <path d={curve} fill="none" stroke="#ffcb62" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
+      </svg>
+      {[50,100,200,count].map((n,i)=><b key={i} style={{left:n/2+'%',bottom:cumulative(n)+'%'}}/>)}
+      <input type="range" min="0" max="200" value={count} aria-label="씨앗 추첨 횟수" aria-valuetext={count+'회, '+chance+'%'}
+        onChange={e=>setCount(+e.target.value)}
+        onPointerMove={e=>{
+          if(e.pointerType!=='mouse') return;
+          const box=e.currentTarget.getBoundingClientRect();
+          setCount(Math.max(0,Math.min(200,Math.round(200*(e.clientX-box.left)/box.width))));
+        }}/>
+    </div>
+    <div className="seed-stops">{[50,100,200].map(n=><button type="button" key={n} aria-pressed={count===n} onClick={()=>setCount(n)}>
+      {n}회 <strong>{cumulative(n).toFixed(2)}%</strong></button>)}</div>
+    <p>그래프를 움직여 확인해 보세요. 누적 확률은 1 − 0.98<sup>추첨 횟수</sup>로 계산합니다. 몇 번을 기다려도 다음 한 번의 확률은 2%입니다.</p>
+  </section>
+}
+
+function simulateSeeds() {
+  let hits = 0;
+  for(let i=0;i<trials;i++) if(Math.random()<seedRate) hits++;
+  return hits;
+}
+
+function SeedSimulation() {
+  const [hits, setHits] = useState(simulateSeeds);
+  const [runs, setRuns] = useState(1);
+  const diff = hits - trials * seedRate;
+  return <section className="seed-panel">
+    <small>03 / 확률 시뮬레이션</small>
+    <h3>10,000번 뽑으면 씨앗은 몇 번 나올까?</h3>
+    <p>씨앗이 나올 수 있는 차례만 10,000번 가상으로 추첨합니다. 기대 횟수는 200회지만, 무작위 추첨이므로 실행할 때마다 결과가 달라질 수 있습니다.</p>
+    <div className="seed-bars" aria-live="polite">
+      {[trials*seedRate,hits].map((value,i)=><div key={i}>
+        {i ? '가상 추첨 '+runs+'회차' : '이론 기댓값'}<strong>{value}회 · {(100*value/trials).toFixed(2)}%</strong>
+        <span><i style={{width:100*value/Math.max(300,hits)+'%'}}/></span>
+      </div>)}
+      <p>기댓값과의 차이　{diff>0?'+':''}{diff}회</p>
+    </div>
+    <button type="button" onClick={()=>{setHits(simulateSeeds());setRuns(r=>r+1)}}>10,000회 다시 추첨하기</button>
+  </section>
+}
 function Balance(){
   const [index,set]=useState(0);
   return <>
-    <div className="hd-seed">
-      <div className="hd-dots" aria-hidden="true">{Array.from({length:100},(_,i)=><i key={i}/>)}</div>
-      <div><small>01 / 네 번째부터</small><h3>해바라기씨 2% · 햄찌 98%</h3>
-        <p>첫 세 마리로 합성을 익힌 뒤부터는 점수와 관계없이 매번 2% 확률로 해바라기씨가 나옵니다. 50번마다 한 번씩 보장되지는 않습니다.</p>
-        <p>매번 독립적으로 뽑는다고 가정하면, 50번 안에 씨앗을 한 번 이상 볼 확률은 약 63.6%입니다.</p>
-      </div>
-    </div>
     <div className="hd-chart">
-    <div><small>02 / 햄찌가 뽑혔을 때</small><h3>점수별 우선 추첨 확률</h3>
+    <div><small>01 / 햄찌가 뽑혔을 때</small><h3>점수별 우선 추첨 확률</h3>
       {levels.map(([label,value],i)=><button type="button" key={label} aria-pressed={index===i} onClick={()=>set(i)}>
         {label}<span><i style={{width:value+'%'}}/></span><b>{value}%</b></button>)}
     </div>
@@ -108,10 +165,12 @@ export function HamsterDesign(){
       </div>
     </section>
     <section id="section-balance">
-      <small>03 / BALANCE DESIGN</small><h2>해바라기씨는 2%, 합성 도움은 점수에 따라</h2>
+      <small>03 / BALANCE DESIGN</small><h2>확률로 플레이 경험을 설계했습니다</h2>
       <p>이미 보여 준 다음 햄찌는 바꾸지 않고, 새로 뽑을 때만 점수를 반영합니다. 아래 점수 구간을 눌러 차이를 비교해 보세요.</p>
       <Balance/>
-      <p>우선 추첨 대상은 위가 비어 있는 1~4단계입니다. 후보가 없으면 손에 든 햄찌와 같은 단계를 우선합니다. </p>
+      <p>우선 추첨 대상은 위가 비어 있는 1~4단계입니다. 후보가 없으면 손에 든 햄찌와 같은 단계를 우선합니다.</p>
+      <SeedCurve/>
+      <SeedSimulation/>
     </section>
     <section id="section-content">
       <small>04 / CONTENT DESIGN</small><h2>한 판이 끝나도 남는 수집의 재미</h2>
