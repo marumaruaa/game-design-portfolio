@@ -36,12 +36,12 @@ export const projects: Project[] = [
   createProject({
     slug:'hamjji-hangadeuk', title:'햄찌가 한가득', featured:true,
     subtitle:'두 마리를 합쳐 새로운 햄찌를 만나는 모바일 퍼즐',
-    year:'2026', genre:'합성 퍼즐', engine:'Unity 6', platform:'iOS',
+    year:'2026', genre:'합성 퍼즐', engine:'Unity 6', platform:'iOS', team:'1인 개발', role:'게임 기획 및 개발',
     status:'App Store 출시 예정', github:'https://github.com/marumaruaa/hamjji-hangadeuk',
     description:'햄찌를 떨어뜨려 같은 단계끼리 합치고, 도감에 모은 햄찌와 함께 노는 모바일 게임입니다.',
     sections:[
       {id:'overview',title:'Game Design',subtitle:'손가락 하나로 조작하는 합성 퍼즐',
-        text:'사육장을 누른 채 좌우로 움직여 햄찌를 놓을 위치를 정하고, 손을 떼면 햄찌가 떨어집니다. 같은 단계의 햄찌 두 마리가 만나면 한 단계 큰 햄찌가 됩니다.\n첫 세 마리는 주황색 두 마리와 흰색 한 마리로 순서를 고정했습니다. 처음 두 마리로 합성을 익히고, 세 번째부터는 다음 햄찌를 어디에 놓을지 고민하게 됩니다.'},
+        text:'혼자 기획부터 개발까지 맡아, 한 손으로 즐길 수 있는 합성 퍼즐을 만들었습니다.\n사육장을 누른 채 좌우로 움직여 햄찌를 놓을 위치를 정하고, 손을 떼면 햄찌가 떨어집니다. 같은 단계의 햄찌 두 마리가 만나면 한 단계 큰 햄찌가 됩니다.\n첫 세 마리는 주황색 두 마리와 흰색 한 마리로 순서를 고정했습니다. 처음 두 마리로 합성을 익히고, 세 번째부터는 다음 햄찌를 어디에 놓을지 고민하게 됩니다.'},
       {id:'balance',title:'Difficulty',subtitle:'점수가 오를수록 줄어드는 도움',
         text:'초반에는 사육장에 있는 햄찌 중 위가 비어 있어 바로 합칠 수 있는 단계를 우선 추첨합니다. 점수가 오르면 이 확률을 낮추고, 화면에 이미 보여 준 다음 햄찌는 바꾸지 않습니다.',
         items:['0~29점 · 우선 추첨 70%','30~99점 · 45%','100~249점 · 20%','250점 이상 · 1~4단계 균등 추첨']},
