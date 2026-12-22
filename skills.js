@@ -4,9 +4,10 @@ const intro = document.querySelector('.skills-intro')
 const descriptions = {
   all: intro.textContent,
   core: [
-    '‘OPERATION 1’에서는 Unreal Engine 5로 2인 협동 플레이와 시점 전환을 구현했습니다.',
-    '혼자 개발한 ‘햄찌가 한가득’에서는 Unity와 C#으로 햄찌가 합쳐지는 규칙을 만들고, 점수에 따라 다음 햄찌가 나올 확률을 조절했습니다.',
-    '‘쿠팡 마스터’는 C++과 SDL로 개발했습니다. 개인 프로젝트에서는 Codex를 Unreal Engine과 Blender에 연결해 레벨과 오브젝트를 수정하고 게임 안에서 테스트했습니다.'
+    'Unreal Engine 5와 Unity를 중심으로 C++과 C#을 활용한 프로젝트 개발 경험이 있습니다.',
+    'OPERATION 1 개발 당시에는 AI와 엔진의 직접적인 연동 없이 개발을 진행했습니다. 구현 과정에서 발생한 문제는 직접 코드를 분석하고 반복적인 디버깅과 테스트를 통해 해결했습니다.',
+    '이후 MCP를 활용해 Codex와 Unreal Engine, Blender를 연동하고, AI와 협업하는 개발 환경을 구축했습니다. 이를 통해 반복적인 작업을 줄이고 다양한 구현 방법을 빠르게 검증하고 있습니다.',
+    '기존의 개발 경험을 바탕으로 새로운 기술을 적극적으로 도입하며 개발 역량을 확장하고 있습니다.'
   ].join('\n\n'),
   dev: '개발에 사용한 언어와 엔진, 도구입니다.',
   ai: '기획과 코딩에 활용한 AI 도구입니다.',
