@@ -15,10 +15,10 @@ export function HamsterReport() {
     return () => { document.title = previous; };
   }, []);
   const back = <Link to="/projects/hamjji-hangadeuk">개발 과정으로 돌아가기</Link>;
-  return <article className="ham-report">
+  return <article className="ham-report section">
     {back}
     <header><small>햄찌가 한가득　/　iOS · Unity 6 · 1인 개발</small>
-      <h1>결과 및 보고서</h1>
+      <div className="detail-title"><h1>결과 및 보고서</h1></div>
     </header>
     <section><small>01 / RELEASE</small><h2>혼자 만든 퍼즐을 App Store에 출시했습니다.</h2>
       <p>햄찌 두 마리를 합치는 규칙에서 출발해 화면 배치, 난이도 조절, 도감과 맵별 이벤트까지 직접 기획하고 구현했습니다. 플레이 화면을 담은 스크린샷과 소개 문구를 준비해 심사를 거쳐 iOS 앱으로 출시했습니다.</p>
