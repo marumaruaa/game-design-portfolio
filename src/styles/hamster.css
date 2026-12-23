@@ -1,10 +1,10 @@
 .hd.section{width:min(1180px,90%);margin:auto;padding:0;word-break:keep-all;color:#fafafa}
 .hd>section{padding:clamp(54px,7vw,100px) 0;border-top:1px solid #333}
-.hd small,.hd b{color:#afbbcb;font:600 14px monospace;letter-spacing:.05em}
-.hd h2{font-size:clamp(27px,3.3vw,46px);line-height:1.25;letter-spacing:-.045em;margin:17px 0}
-.hd h3,.hd-note strong{font-size:clamp(17px,1.55vw,21px);font-weight:700;color:white;line-height:1.4;margin:0 0 10px;display:block}
-.hd p,.hd .hd-note{color:#bcbec4;font-size:16px;line-height:1.8;text-align:left}
-.hd>section>p{max-width:750px;font-size:17px}
+.hd small,.hd b,.ham-report section small{color:#afbbcb;font:600 14px monospace;letter-spacing:.05em}
+.hd h2,.ham-report h2{font-size:clamp(27px,3.3vw,46px);line-height:1.25;letter-spacing:-.045em;margin:17px 0}
+.hd h3,.hd-note strong,.ham-report h3{font-size:clamp(17px,1.55vw,21px);font-weight:700;color:white;line-height:1.4;margin:0 0 10px;display:block}
+.hd p,.hd .hd-note,.ham-report p{color:#bcbec4;font-size:16px;line-height:1.8;text-align:left}
+.hd>section>p,.ham-report>section>p{max-width:750px;font-size:17px}
 .hd button{cursor:pointer}
 .hd-diagram{position:relative;margin:50px 0 0}
 .hd-screen{position:relative;width:min(46%,500px);margin:auto;aspect-ratio:500/650}
