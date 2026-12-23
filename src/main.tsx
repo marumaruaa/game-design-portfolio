@@ -11,4 +11,5 @@ function ReturnHome() {
 }
 import { Project, NotFound } from './pages/Project';
 import './styles/index.css';
-ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><HashRouter><Routes><Route element={<Layout/>}><Route index element={<ReturnHome/>}/><Route path="projects/:slug" element={<Project/>}/><Route path="*" element={<NotFound/>}/></Route></Routes></HashRouter></React.StrictMode>);
+import { HamsterReport } from './pages/HamsterReport';
+ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><HashRouter><Routes><Route element={<Layout/>}><Route index element={<ReturnHome/>}/><Route path="projects/hamjji-hangadeuk/report" element={<HamsterReport/>}/><Route path="projects/:slug" element={<Project/>}/><Route path="*" element={<NotFound/>}/></Route></Routes></HashRouter></React.StrictMode>);
