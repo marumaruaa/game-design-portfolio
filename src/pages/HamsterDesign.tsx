@@ -1,3 +1,4 @@
+import { DesignContents } from '../components/DesignContents';
 import { useEffect, useRef, useState } from 'react';
 import '../styles/hamster.css';
 
@@ -26,26 +27,6 @@ const contents = [
   ['content','수집 요소'], ['room','상호작용'], ['events','맵별 이벤트']
 ];
 
-function DesignContents() {
-  const [active, setActive] = useState('overview');
-  useEffect(() => {
-    const sections = contents.map(([id]) => document.getElementById('section-' + id)!);
-    const update = () => {
-      const current = sections.filter(section => section.getBoundingClientRect().top <= 225).pop();
-      setActive(current?.id.slice(8) ?? 'overview');
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, []);
-  return <nav className="hd-contents" aria-label="프로젝트 목차">
-    {contents.map(([id,label],i) => <button type="button" key={id}
-      aria-current={active===id?'location':undefined} aria-controls={'section-'+id}
-      onClick={()=>document.getElementById('section-'+id)?.scrollIntoView({
-        behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
-      })}><b>0{i+1}</b>{label}</button>)}
-  </nav>;
-}
 const asset = (name:string) => './images/hamjji/'+name+(name==='galaxy'?'.jpeg':'.png');
 function AnnotatedScreen({name, notes, alt}:{name:string;notes:Note[];alt:string}) {
   const [selected,select]=useState<number|null>(null);
@@ -178,7 +159,7 @@ function Balance(){
 
 export function HamsterDesign(){
   return <article className="section hd">
-    <DesignContents/>
+    <DesignContents contents={contents}/>
     <section id="section-overview">
       <small>01 / UI · UX DESIGN</small><h2>어디에 떨어뜨릴지 한눈에 판단하도록</h2>
       <p>중앙은 햄찌가 쌓이는 공간으로 남겨 두고, 다음 수를 계획하는 정보는 위에, 합성 순서를 확인하는 정보는 아래에 배치했습니다. 번호를 선택하면 해당 위치가 강조됩니다.</p>

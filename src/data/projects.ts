@@ -34,6 +34,14 @@ Steamworks를 통한 게임 등록부터 정식 출시까지의 전 과정을 �
 ];
 export const projects: Project[] = [
   createProject({
+    slug:'you-are-not-god', title:'YOU ARE NOT GOD', featured:true,
+    subtitle:'봉쇄된 성당에서 신으로 추대된 인간이 보내는 14일',
+    year:'2026', genre:'2D 도트 RPG', engine:'Godot', platform:'Windows PC', team:'2인 개발', role:'개발',
+    status:'개발 기획 중', description:'기억을 잃은 주인공이 여덟 입회인과 함께 살아남는 1인용 탐색 RPG입니다.',
+    cover:{type:'image',src:'images/you-are-not-god.svg',alt:'달빛이 비치는 성당과 입회인들 · 기획 단계 콘셉트 이미지'},
+    sections:[]
+  }),
+  createProject({
     slug:'hamjji-hangadeuk', title:'햄찌가 한가득', featured:true,
     subtitle:'두 마리를 합쳐 새로운 햄찌를 만나는 모바일 퍼즐',
     year:'2026', genre:'합성 퍼즐', engine:'Unity 6', platform:'iOS', team:'1인 개발', role:'게임 기획 및 개발',
