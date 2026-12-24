@@ -1,7 +1,5 @@
 .god-design{--gold:#f6bf85}
 .god-design .hd-contents{grid-template-columns:repeat(5,1fr)}
-.god-design .hd-contents button[aria-current]{border-color:var(--gold)}
-.god-design small,.god-design .hd-contents button[aria-current] b{color:var(--gold)}
 .god-design blockquote{margin:34px 0 0;padding:10px 22px;border-left:2px solid var(--gold);font-size:clamp(18px,2vw,24px)}
 .god-design .hd-rules,.god-design ol{margin:32px 0 0}
 .god-design .hd-rules>div,.god-design li{background:#191719;border:1px solid #3c3331;border-radius:14px;padding:24px}
